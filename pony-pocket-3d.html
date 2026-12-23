@@ -1274,7 +1274,7 @@ class WebGL2Engine {
       for (let x = 0; x < widthSeg; x++) {
         const a = y * (widthSeg + 1) + x;
         const b = a + widthSeg + 1;
-        indices.push(a, b, a + 1, b, b + 1, a + 1);
+        indices.push(a, a + 1, b, b, a + 1, b + 1);
       }
     }
     return this.createMesh({ positions, normals, uvs, indices });
@@ -1306,7 +1306,7 @@ class WebGL2Engine {
       uvs.push(0.5 + 0.5 * Math.cos(theta), 0.5 + 0.5 * Math.sin(theta));
     }
     for (let i = 0; i < segments; i++) {
-      indices.push(topStart, topStart + 1 + i, topStart + 2 + i);
+      indices.push(topStart, topStart + 2 + i, topStart + 1 + i);
     }
     // Bottom cap
     const botStart = positions.length / 3;
@@ -1318,7 +1318,7 @@ class WebGL2Engine {
       uvs.push(0.5 + 0.5 * Math.cos(theta), 0.5 + 0.5 * Math.sin(theta));
     }
     for (let i = 0; i < segments; i++) {
-      indices.push(botStart, botStart + 2 + i, botStart + 1 + i);
+      indices.push(botStart, botStart + 1 + i, botStart + 2 + i);
     }
     return this.createMesh({ positions, normals, uvs, indices });
   }
@@ -1351,7 +1351,7 @@ class WebGL2Engine {
       uvs.push(0.5 + 0.5 * Math.cos(theta), 0.5 + 0.5 * Math.sin(theta));
     }
     for (let i = 0; i < segments; i++) {
-      indices.push(botStart, botStart + 2 + i, botStart + 1 + i);
+      indices.push(botStart, botStart + 1 + i, botStart + 2 + i);
     }
     return this.createMesh({ positions, normals, uvs, indices });
   }
